@@ -14,33 +14,32 @@ Cinco microsserviços Python 3.14 usam Django, Django REST Framework e Gunicorn.
 | [Repository](services/repository-service/README.md) | Publicação condicionada à aprovação e à entrega dos documentos, com busca pública e download do PDF final. |
 | [Notification](services/notification-service/README.md) | Consumo de eventos, resolução de destinatários, envio SMTP e consulta autenticada do histórico. |
 
+
 ```mermaid
 flowchart LR
-    Client["Clientes HTTP / API REST"] --> I["Identity"]
-    Client --> T["Thesis"]
-    Client --> D["Defense"]
-    Client --> R["Repository"]
-    Client --> N["Notification"]
-
+    Browser["Navegador"] --> Web["Nginx e frontend"]
+    Web --> I["Identity"]
+    Web --> T["Thesis"]
+    Web --> D["Defense"]
+    Web --> R["Repository"]
+    Web --> N["Notification"]
     I --> P[("PostgreSQL · cinco bancos")]
     T --> P
     D --> P
     R --> P
     N --> P
-
     I --> C[("Redis")]
     T --> C
     R --> C
-
     T -->|Outbox| K["Kafka"]
     D -->|Outbox| K
     R -->|Outbox| K
     K -->|Extração de PDF| T
     K -->|Resultado da banca| R
     K -->|Eventos acadêmicos| N
-
     N -->|SMTP| M["Mailpit"]
 ```
+*Visão geral dos microsserviços, comunicação assíncrona e infraestrutura utilizada.*
 
 ## Estrutura
 
